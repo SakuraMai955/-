@@ -80,7 +80,7 @@ button:disabled{opacity:.4}
 .cd.fu{opacity:.45;cursor:default}
 .cd.td{border:2px solid var(--fg)}
 .cd.sl{outline:2px solid #4a9fd8}
-#md,#dp,#ym{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:30;padding:20px}
+#md,#dp,#ym,#ah{display:none;position:fixed;inset:0;background:rgba(0,0,0,.45);align-items:center;justify-content:center;z-index:30;padding:20px}
 .mc{background:var(--card);border-radius:16px;padding:18px;max-width:340px;width:100%;max-height:85vh;overflow:auto}
 .mc p{margin:0 0 14px;line-height:1.6}
 .ymg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin-bottom:12px}
@@ -103,6 +103,7 @@ button:disabled{opacity:.4}
 .yb b{font-size:10px;font-weight:600;margin-bottom:2px}
 .yb span{position:absolute;bottom:-18px;font-size:11px;color:var(--mut)}
 details p{margin:8px 0 0;font-size:14px;line-height:1.6}
+#pt .tb{font-size:13px;white-space:nowrap}
 </style>
 <script>try{var m0=localStorage.getItem("habit-clock-theme")||"auto",h0=new Date().getHours();document.documentElement.setAttribute("data-theme",m0==="auto"?(h0>=16||h0<6?"dark":"light"):m0)}catch(e){}</script>
 <script src="https://accounts.google.com/gsi/client" async defer onload="if(typeof gisInit==='function')gisInit()"></script>
@@ -113,7 +114,7 @@ details p{margin:8px 0 0;font-size:14px;line-height:1.6}
 <body>
 <main>
 <div class="hd"><h1>🕙 習慣時計</h1><button class="sm" id="thm"></button></div>
-<div class="tabs" id="pt"><button class="tb on" data-p="1">時計</button><button class="tb" data-p="2">記録</button><button class="tb" data-p="3">アカウント</button></div>
+<div class="tabs" id="pt"><button class="tb on" data-p="1">時計</button><button class="tb" data-p="2">記録</button><button class="tb" data-p="4">設定</button><button class="tb" data-p="3">アカウント</button></div>
 <div id="pg1">
 <div class="card">
   <svg viewBox="0 0 400 400" id="clk"></svg>
@@ -121,27 +122,9 @@ details p{margin:8px 0 0;font-size:14px;line-height:1.6}
 </div>
 <div class="card"><h2 id="th"></h2><div id="tl"></div></div>
 <div class="card">
-  <h2>習慣の編集</h2>
+  <div class="hd" style="margin-bottom:10px"><h2 style="margin:0">習慣の編集</h2><button class="sm" id="adb" aria-label="習慣を追加">＋ 追加</button></div>
   <div class="tabs" id="dtabs"></div>
   <div id="el"></div>
-</div>
-<div class="card">
-  <h2>習慣を追加</h2>
-  <input type="text" id="an" maxlength="12" placeholder="習慣の名前（例：読書）">
-  <div class="f"><input type="time" id="as" value="07:00"> 〜 <input type="time" id="ae" value="08:00"><input type="color" id="ac" value="#e5645a"></div>
-  <div class="f"><label><input type="checkbox" id="am">メモ</label><input type="text" id="at" maxlength="200" placeholder="メモを入力" style="display:none;flex:1"></div>
-  <div class="f days" id="ad"></div>
-  <div class="f"><button class="sm" data-q="all">全部</button><button class="sm" data-q="wk">平日</button><button class="sm" data-q="we">土日</button><button class="sm" data-q="today">今日</button></div>
-  <button class="add" id="addb">追加</button>
-</div>
-<div class="card">
-  <h2>リマインダー</h2>
-  <label><input type="checkbox" id="rm">使う（開始・終了の時刻にお知らせ）</label>
-  <div class="mut" style="margin:6px 0 8px">このページを開いている間だけ、通知・音・振動でお知らせします。</div>
-  <div class="f"><span class="mut">開始の文章</span><input type="text" id="rs" maxlength="100"></div>
-  <div class="f"><span class="mut">終了の文章</span><input type="text" id="re" maxlength="100"></div>
-  <div class="mut" style="margin-top:6px">使える言葉：{名前} {開始} {終了} {メモ}</div>
-  <div class="f"><button class="sm" id="np">通知を許可する</button><button class="sm" id="rt">標準の文章に戻す</button></div>
 </div>
 </div>
 <div id="pg2" style="display:none">
@@ -164,6 +147,17 @@ details p{margin:8px 0 0;font-size:14px;line-height:1.6}
   <div class="yc" id="yc"></div>
   <div style="overflow-x:auto"><table class="tbl" id="yt"></table></div></div>
 </div>
+<div id="pg4" style="display:none">
+<div class="card">
+  <h2>リマインダー</h2>
+  <label><input type="checkbox" id="rm">使う（開始・終了の時刻にお知らせ）</label>
+  <div class="mut" style="margin:6px 0 8px">このページを開いている間だけ、通知・音・振動でお知らせします。</div>
+  <div class="f"><span class="mut">開始の文章</span><input type="text" id="rs" maxlength="100"></div>
+  <div class="f"><span class="mut">終了の文章</span><input type="text" id="re" maxlength="100"></div>
+  <div class="mut" style="margin-top:6px">使える言葉：{名前} {開始} {終了} {メモ}</div>
+  <div class="f"><button class="sm" id="np">通知を許可する</button><button class="sm" id="rt">標準の文章に戻す</button></div>
+</div>
+</div>
 <div id="pg3" style="display:none">
 <div class="card"><h2>アカウント</h2>
   <div class="mut" id="gst" style="margin-bottom:8px"></div>
@@ -175,6 +169,14 @@ details p{margin:8px 0 0;font-size:14px;line-height:1.6}
 <div id="md"><div class="mc"><p id="mt"></p><div class="rb"><button class="sm" id="mn">キャンセル</button><button class="sm ok" id="my">はい</button></div></div></div>
 <div id="dp"><div class="mc"><div id="dpc"></div><div class="rb"><button class="sm" id="dpe">この日を編集する</button><button class="sm" id="dpx">閉じる</button></div></div></div>
 <div id="ym"><div class="mc"><div class="dn2"><button class="sm" id="yp">◀</button><b id="yl"></b><button class="sm" id="yn">▶</button></div><div class="ymg" id="yg"></div><div class="rb"><button class="sm" id="yx">閉じる</button></div></div></div>
+<div id="ah"><div class="mc"><h2>習慣を追加</h2>
+  <input type="text" id="an" maxlength="12" placeholder="習慣の名前（例：読書）">
+  <div class="f"><input type="time" id="as" value="07:00"> 〜 <input type="time" id="ae" value="08:00"><input type="color" id="ac" value="#e5645a"></div>
+  <div class="f"><label><input type="checkbox" id="am">メモ</label><input type="text" id="at" maxlength="200" placeholder="メモを入力" style="display:none;flex:1"></div>
+  <div class="f days" id="ad"></div>
+  <div class="f"><button class="sm" data-q="all">全部</button><button class="sm" data-q="wk">平日</button><button class="sm" data-q="we">土日</button><button class="sm" data-q="today">今日</button></div>
+  <button class="add" id="addb">追加</button>
+  <button class="add bl2" id="acx">キャンセル</button></div></div>
 <div id="toast"></div>
 <script>
 /* ▼▼ ここにFirebaseの設定を貼り付けます（手順は説明を参照）。YOUR_ のままだとGoogleログインは使えず、端末内保存のみになります ▼▼ */
@@ -203,9 +205,6 @@ function mmo(h){return h.memoOn===false?"":(h.memo||"")}
 function memoOn(h){return h.memoOn===true||(h.memoOn==null&&!!h.memo)}
 function load(){
   try{var o=JSON.parse(localStorage.getItem(K));if(o&&o.week){S.week=o.week;S.log=o.log||{};S.logT=o.logT||{};S.since=o.since||'';S.rem=!!o.rem;S.ts=o.ts||DS;S.te=o.te||DE;S.name=o.name||'';S.t=o.t||0}}catch(e){}
-  if(!Object.keys(S.week).length){
-    for(var d=0;d<7;d++)S.week[d]=[{id:d*10+1,name:"朝の準備",s:390,e:450,c:"#f0a04b"},{id:d*10+2,name:"運動",s:450,e:480,c:"#e5645a"},{id:d*10+3,name:"読書",s:1260,e:1320,c:"#4a9fd8"}];
-  }
   var lk=Object.keys(S.log).sort(),t0=dstr(new Date());
   if(!S.since){S.since=lk.length&&lk[0]<t0?lk[0]:t0;save()}
 }
@@ -266,7 +265,7 @@ function editor(){
     return'<div class="er" data-id="'+h.id+'"><div class="f" style="margin:0"><input type="color" data-k="c" value="'+h.c+'"><input type="text" data-k="n" maxlength="12" value="'+esc(h.name)+'" style="flex:1"><button class="x" data-del="1">×</button></div>'+
       '<div class="f"><input type="time" data-k="s" value="'+hh(h.s)+'"> 〜 <input type="time" data-k="e" value="'+hh(h.e)+'"></div>'+
       '<div class="f"><label><input type="checkbox" data-k="mo"'+(on?" checked":"")+'>メモ</label>'+(on?'<input type="text" data-k="m" maxlength="200" value="'+esc(h.memo||"")+'" style="flex:1">':"")+'</div></div>'
-  }).join(""):'<p class="mut">'+DN[tab]+'曜日の習慣はありません</p>';
+  }).join(""):'<p class="mut">'+DN[tab]+'曜日の習慣はありません。右上の「＋ 追加」から追加できます</p>';
 }
 function days(){$("ad").innerHTML=DN.map(function(n,i){return'<label><input type="checkbox" data-d="'+i+'"'+(i===tab?" checked":"")+'>'+n+'</label>'}).join("")}
 function all(){draw();today();detail();editor()}
@@ -325,8 +324,12 @@ $("addb").onclick=function(){
   if(!n||!a||!b||a===b||!ds.length){$("an").focus();return}
   var id=Date.now(),c=$("ac").value,m=$("at").value.trim();
   ds.forEach(function(d){(S.week[d]=S.week[d]||[]).push({id:id+d,name:n,s:tm(a),e:tm(b),c:c,memoOn:mo,memo:mo?m:""})});
-  $("an").value="";$("at").value="";save();all();
+  $("an").value="";$("at").value="";save();all();$("ah").style.display="none";
 };
+function openAdd(){days();$("an").value="";$("at").value="";$("as").value="07:00";$("ae").value="08:00";$("am").checked=false;$("at").style.display="none";$("ah").style.display="flex"}
+$("adb").onclick=openAdd;
+$("acx").onclick=function(){$("ah").style.display="none"};
+$("ah").onclick=function(e){if(e.target===this)this.style.display="none"};
 $("rm").onchange=function(){S.rem=this.checked;save();if(S.rem){beep();try{if(window.Notification&&Notification.permission==="default")Notification.requestPermission()}catch(e){}}};
 $("rs").oninput=function(){S.ts=this.value;save()};
 $("re").oninput=function(){S.te=this.value;save()};
@@ -357,7 +360,7 @@ function rec(){
   cal();yearView();$('allb').disabled=$('allng').disabled=$('allbl').disabled=!dayList(rd).length;
 }
 function page(n){
-  $("pg1").style.display=n===1?"":"none";$("pg2").style.display=n===2?"":"none";$("pg3").style.display=n===3?"":"none";
+  $("pg1").style.display=n===1?"":"none";$("pg2").style.display=n===2?"":"none";$("pg3").style.display=n===3?"":"none";$("pg4").style.display=n===4?"":"none";
   document.querySelectorAll("#pt .tb").forEach(function(b){b.classList.toggle("on",+b.dataset.p===n)});
   if(n===1)today();if(n===3)acc();if(n===2){rd=new Date();cm=new Date(rd.getFullYear(),rd.getMonth(),1);yr=rd.getFullYear();rec()}
   window.scrollTo(0,0);
